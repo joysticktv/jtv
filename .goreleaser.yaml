@@ -1,0 +1,41 @@
+# goreleaser config — `git tag v0.1.0 && goreleaser release` builds every
+# platform binary, checksums, archives, and (once configured) a Homebrew tap.
+# See https://goreleaser.com. Run `goreleaser check` to validate this file.
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: jtv
+    main: .
+    binary: jtv
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
+      - -X github.com/joysticktv/jtv/internal/cli.version={{.Version}}
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+
+archives:
+  - formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: "jtv_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: "checksums.txt"
+
+# Uncomment once an official OAuth client id is registered, to bake it in:
+# builds[0].ldflags += -X github.com/joysticktv/jtv/internal/config.DefaultClientID={{ .Env.JTV_CLIENT_ID }}
+
+# Uncomment to publish a Homebrew formula to joysticktv/homebrew-tap:
+# brews:
+#   - repository:
+#       owner: joysticktv
+#       name: homebrew-tap
+#     homepage: https://github.com/joysticktv/jtv
+#     description: Command-line client for the JoystickTV bot API

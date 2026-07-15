@@ -1,0 +1,11 @@
+# Binaries
+/jtv
+/dist/
+*.exe
+
+# Go
+*.test
+*.out
+
+# OS
+.DS_Store
