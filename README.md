@@ -97,7 +97,7 @@ jtv api api/v1/me/stream | jq .
 | Variable | Default | Purpose |
 |---|---|---|
 | `JTV_CLIENT_ID` | — | your public bot's OAuth client id (or `--client-id`) |
-| `JTV_BASE_URL` | `https://joystick.tv` | target deploy (or `--base-url`) |
+| `JTV_BASE_URL` | `https://api.joystick.tv` | target deploy (or `--base-url`) |
 | `JTV_EVENT_VERSION` | `v2` | gateway envelope version (`v1`/`v2`) |
 | `JTV_INSECURE` | off | skip TLS verification for a self-signed dev cert (or `auth login --insecure`) |
 
