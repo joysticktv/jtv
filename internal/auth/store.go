@@ -57,6 +57,11 @@ func Load() (*Session, error) {
 	if err := json.Unmarshal(data, &s); err != nil {
 		return nil, err
 	}
+	// Sessions saved before the API host was corrected point at the main site,
+	// where /cable does not exist.
+	if s.BaseURL == "https://joystick.tv" {
+		s.BaseURL = "https://api.joystick.tv"
+	}
 	return &s, nil
 }
 

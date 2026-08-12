@@ -49,7 +49,7 @@ func envBool(key string) bool {
 // sensible defaults (production host, the "bot" scope, the v2 event envelope).
 func FromEnv() Config {
 	return Config{
-		BaseURL:      strings.TrimRight(env("JTV_BASE_URL", "https://joystick.tv"), "/"),
+		BaseURL:      strings.TrimRight(env("JTV_BASE_URL", "https://api.joystick.tv"), "/"),
 		ClientID:     env("JTV_CLIENT_ID", DefaultClientID),
 		Scope:        env("JTV_SCOPE", "bot"),
 		RedirectPath: env("JTV_REDIRECT_PATH", "/callback"),
@@ -80,9 +80,12 @@ func TLSConfig(insecure bool) *tls.Config {
 	return &tls.Config{InsecureSkipVerify: true} //nolint:gosec // dev-only, opt-in
 }
 
-// The consent page is a frontend route; the token/revoke endpoints are backend
+// The consent page is a frontend route on the main site, not the API host, so
+// the leading "api." label is dropped; the token/revoke endpoints are backend
 // APIs under /api/.
-func AuthorizeURL(base string) string  { return base + "/oauth/authorize" }
+func AuthorizeURL(base string) string {
+	return strings.Replace(base, "://api.", "://", 1) + "/oauth/authorize"
+}
 func TokenURL(base string) string      { return base + "/api/oauth/token" }
 func RevokeURL(base string) string     { return base + "/api/oauth/revoke" }
 func IntrospectURL(base string) string { return base + "/api/oauth/introspect" }

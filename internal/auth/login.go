@@ -42,7 +42,7 @@ func Login(ctx context.Context, cfg config.Config) (*Session, error) {
 	go server.Serve(listener)
 	defer server.Close()
 
-	authorizeURL := cfg.BaseURL + "/oauth/authorize?" + url.Values{
+	authorizeURL := config.AuthorizeURL(cfg.BaseURL) + "?" + url.Values{
 		"client_id":             {cfg.ClientID},
 		"scope":                 {cfg.Scope},
 		"state":                 {state},
