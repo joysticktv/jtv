@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> This application is meant to be an example with real functionality to allow developers to better understand our API.
+> This repo is not actively maintained, and has not been tested in any sort of real production use.
+
 # jtv
 
 A portable command-line client for the **JoystickTV bot API** — think `gh`, for
